@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girls Day | Álbum de Figurinhas de Nuvem</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Outfit e Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones fofos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff5f5;
+        }
+        h1, h2, h3, .font-outfit {
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        /* Shimmer effect for Legendaries */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .bg-legendary-glow {
+            background: linear-gradient(90deg, #ffd700, #ff8c00, #ff007f, #ffd700);
+            background-size: 300% 300%;
+            animation: shimmer 6s ease-in-out infinite, pulse-border 2s infinite alternate;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.4); }
+            100% { box-shadow: 0 0 15px rgba(255, 0, 127, 0.8); }
+        }
+
+        .bg-rare-glow {
+            background: linear-gradient(90deg, #e2e8f0, #cbd5e1, #a8a29e, #e2e8f0);
+            background-size: 200% 200%;
+            animation: shimmer 4s linear infinite;
+            box-shadow: 0 0 8px rgba(168, 162, 158, 0.5);
+        }
+
+        /* Packet Tear Animation */
+        @keyframes tearOpen {
+            0% { transform: scale(1) translateY(0); opacity: 1; }
+            40% { transform: scale(1.05) translateY(-10px); }
+            100% { transform: scale(0.8) translateY(100px); opacity: 0; }
+        }
+        .animate-tear {
+            animation: tearOpen 0.8s forwards ease-in-out;
+        }
+
+        /* Floating elements animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Smooth, ultra-thin custom scrollbars for perfect notebook layout */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(244, 63, 94, 0.03);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 94, 0.15);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(244, 63, 94, 0.35);
+        }
+
+        /* Hide default scrollbars but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col selection:bg-rose-200 selection:text-rose-900 bg-gradient-to-tr from-rose-50 via-pink-50 to-teal-50/30">
+
+    <div id="app" class="flex-grow flex flex-col max-w-md md:max-w-6xl lg:max-w-7xl xl:max-w-[1440px] mx-auto w-full px-0 md:px-4 md:py-6">
+        
+        <!-- ================= TELA DE LOGIN ================= -->
+        <div id="login-screen" class="flex-grow flex flex-col justify-center items-center px-6 py-12 md:py-24">
+            <div class="w-full max-w-sm bg-white/80 backdrop-blur-md rounded-3xl p-8 border border-rose-100 shadow-xl shadow-rose-100/40 text-center animate-float relative">
+                
+                <!-- Connection Badge on Login Card -->
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                    <span id="login-connection-badge" class="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-[9px] font-bold bg-amber-100 text-amber-700 border border-amber-200 shadow-sm">
+                        <i class="fa-solid fa-circle-notch animate-spin mr-1"></i> Conectando...
+                    </span>
+                </div>
+
+                <!-- Logo -->
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-rose-100 rounded-full text-rose-500 text-3xl mb-4 shadow-inner">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-600 mb-1">GIRLSDAY</h1>
+                <p class="text-rose-400 font-medium text-sm tracking-wider uppercase mb-8">O Nosso Álbum Secreto</p>
+
+                <!-- Formulário -->
+                <form id="login-form" class="space-y-4 text-left" onsubmit="handleLogin(event)">
+                    <div>
+                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1 pl-1">E-mail de Acesso</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-rose-300">
+                                <i class="fa-solid fa-envelope"></i>
+                            </span>
+                            <input type="email" id="login-email" required placeholder="seuemail@gmail.com" 
+                                class="w-full pl-10 pr-4 py-3 bg-rose-50/50 border border-rose-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-300 focus:bg-white text-slate-700 font-medium transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1 pl-1">Senha Secreta do Grupo</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-rose-300">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" id="login-password" required placeholder="Digite a palavra mística" 
+                                class="w-full pl-10 pr-4 py-3 bg-rose-50/50 border border-rose-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-300 focus:bg-white text-slate-700 font-medium transition-all">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="btn-login-submit" class="w-full py-3.5 bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold rounded-2xl shadow-lg shadow-pink-200 hover:brightness-105 active:scale-[0.98] transition-all text-center">
+                        Entrar na Sala <i class="fa-solid fa-heart ml-1"></i>
+                    </button>
+                </form>
+
+                <!-- Dica para o Acesso -->
+                <div class="mt-6 pt-4 border-t border-rose-100">
+                    <p class="text-xs text-rose-400">Dica de Acesso: Use a senha mística <span class="font-bold text-rose-600">GIRLSDAY</span></p>
+                    <p class="text-[10px] text-slate-400 mt-1">Sua conta e progresso serão sincronizados na nuvem em tempo real!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MAIN APP VIEW (STRICTLY INACCESSIBLE UNTIL LOGIN) ================= -->
+        <div id="main-view" class="hidden flex-grow flex flex-col md:grid md:grid-cols-12 md:gap-6 md:p-4 min-h-screen">
+            
+            <!-- SIDEBAR / LEFT NAV -->
+            <div class="md:col-span-3 flex flex-col bg-white/90 backdrop-blur-md border-b md:border border-rose-100 md:rounded-3xl shadow-sm p-4 sticky top-0 z-40 lg:sticky lg:top-6 lg:h-fit shadow-md lg:justify-start">
+                
+                <!-- Cloud Status Banner -->
+                <div class="mb-4 text-center">
+                    <span id="app-connection-badge" class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 border border-amber-200">
+                        <i class="fa-solid fa-circle-notch animate-spin mr-1"></i> Sincronizando...
+                    </span>
+                </div>
+
+                <!-- User Profile Header -->
+                <div class="flex items-center justify-between md:flex-col md:items-start md:space-y-4 mb-3 md:mb-6">
+                    <div class="flex items-center space-x-3">
+                        <!-- Clickable Avatar to edit profile display name & photo -->
+                        <div class="relative group cursor-pointer" onclick="openEditProfileModal()" title="Editar seu Perfil (Nome e Foto)!">
+                            <img id="user-avatar" src="https://placehold.co/100/fda4af/ffffff?text=U" alt="Avatar" class="w-12 h-12 rounded-full border-2 border-rose-300 object-cover shadow-sm group-hover:brightness-90 transition-all">
+                            <div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <i class="fa-solid fa-user-pen text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-1.5">
+                                <h2 id="user-name" class="font-bold text-slate-800 text-base leading-tight">Carregando...</h2>
+                                <button onclick="openEditProfileModal()" class="text-rose-400 hover:text-rose-600 transition-colors animate-pulse" title="Editar Nome e Foto">
+                                    <i class="fa-solid fa-pen text-[10px]"></i>
+                                </button>
+                            </div>
+                            <span id="user-badge" class="inline-block text-[10px] bg-rose-100 text-rose-600 font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRESS BAR COMPLETION -->
+                <div class="bg-rose-50/50 rounded-2xl p-3 border border-rose-100/50 mb-4 md:mb-6">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-semibold text-rose-400 uppercase tracking-wide">Completude do Álbum</span>
+                        <span id="completion-text" class="text-xs font-bold text-rose-600">0%</span>
+                    </div>
+                    <div class="w-full bg-rose-200/40 rounded-full h-2.5 overflow-hidden">
+                        <div id="completion-bar" class="bg-gradient-to-r from-rose-400 to-pink-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-rose-400 mt-1">
+                        <span id="completion-count">0/0 Figurinhas</span>
+                        <span id="duplicate-count">0 Repetidas</span>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION ITEMS -->
+                <nav class="hidden md:flex flex-col space-y-1.5 flex-grow">
+                    <button onclick="changeTab('ranking')" id="btn-tab-ranking" class="nav-btn active flex items-center space-x-3 w-full px-4 py-3 rounded-2xl text-slate-600 font-semibold hover:bg-rose-50 hover:text-rose-600 transition-all text-left">
+                        <i class="fa-solid fa-trophy text-lg"></i>
+                        <span>Sala & Ranking</span>
+                    </button>
+                    <button onclick="changeTab('album')" id="btn-tab-album" class="nav-btn flex items-center space-x-3 w-full px-4 py-3 rounded-2xl text-slate-600 font-semibold hover:bg-rose-50 hover:text-rose-600 transition-all text-left">
+                        <i class="fa-solid fa-book-open text-lg"></i>
+                        <span>Meu Álbum</span>
+                    </button>
+                    <button onclick="changeTab('trades')" id="btn-tab-trades" class="nav-btn flex items-center space-x-3 w-full px-4 py-3 rounded-2xl text-slate-600 font-semibold hover:bg-rose-50 hover:text-rose-600 transition-all text-left">
+                        <i class="fa-solid fa-arrows-rotate text-lg"></i>
+                        <span>Central de Trocas</span>
+                    </button>
+                    <button onclick="changeTab('admin')" id="btn-tab-admin" class="nav-btn hidden flex items-center space-x-3 w-full px-4 py-3 rounded-2xl text-slate-600 font-semibold hover:bg-rose-50 hover:text-rose-600 transition-all text-left">
+                        <i class="fa-solid fa-crown text-lg text-amber-500"></i>
+                        <span>Painel ADM</span>
+                    </button>
+                </nav>
+
+                <!-- Hourly Reward / Open Pack Quick Area -->
+                <div class="mt-auto pt-4 border-t border-rose-100 hidden md:block">
+                    <div id="quick-packet-area" class="bg-gradient-to-br from-pink-100 to-rose-200 rounded-2xl p-4 text-center border border-pink-200/50 shadow-sm relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 opacity-10 text-rose-950 text-7xl"><i class="fa-solid fa-box-archive"></i></div>
+                        <h4 class="text-sm font-bold text-rose-800 mb-1">Pacotinho Horário! 🕒</h4>
+                        <p class="text-[11px] text-rose-600 mb-2">Ganhe 2 figurinhas mágicas a cada hora.</p>
+                        
+                        <!-- Cooldown counter representation -->
+                        <div id="daily-cooldown-text" class="text-[9px] text-rose-500 font-bold mb-2 hidden"></div>
+                        
+                        <button onclick="claimDailyPack()" id="btn-claim-pack" class="w-full py-2 bg-white text-rose-600 hover:text-rose-700 font-bold text-xs rounded-xl shadow-md shadow-rose-200/50 active:scale-[0.98] transition-all">
+                            Resgatar Pacote
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between md:hidden w-full mt-2">
+                    <!-- Tab controller for Mobile -->
+                    <div class="flex justify-around w-full border-t border-rose-100/50 pt-2 text-xs">
+                        <button onclick="changeTab('ranking')" class="flex flex-col items-center text-rose-500 px-3">
+                            <i class="fa-solid fa-trophy text-lg"></i>
+                            <span class="text-[10px] mt-0.5">Ranking</span>
+                        </button>
+                        <button onclick="changeTab('album')" class="flex flex-col items-center text-slate-400 px-3">
+                            <i class="fa-solid fa-book-open text-lg"></i>
+                            <span class="text-[10px] mt-0.5">Álbum</span>
+                        </button>
+                        <button onclick="changeTab('trades')" class="flex flex-col items-center text-slate-400 px-3">
+                            <i class="fa-solid fa-arrows-rotate text-lg"></i>
+                            <span class="text-[10px] mt-0.5">Trocas</span>
+                        </button>
+                        <button onclick="changeTab('admin')" id="btn-tab-admin-mobile" class="hidden flex flex-col items-center text-slate-400 px-3">
+                            <i class="fa-solid fa-crown text-lg text-amber-500"></i>
+                            <span class="text-[10px] mt-0.5">ADM</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN WORKING AREA -->
+            <main class="md:col-span-9 flex flex-col bg-white/50 backdrop-blur-md md:border border-rose-100 md:rounded-3xl p-4 md:p-6 shadow-sm min-h-screen">
+                
+                <!-- =============== TAB: RANKING & SALA =============== -->
+                <section id="tab-ranking" class="tab-content flex-grow flex flex-col space-y-6">
+                    <div class="flex justify-between items-center flex-shrink-0">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-rose-600">Sala Principal do Girls Day</h2>
+                            <p class="text-xs text-rose-400">Status do Álbum, Ranking de Amigas e Mural em Tempo Real</p>
+                        </div>
+                        <button onclick="claimDailyPack()" class="md:hidden bg-gradient-to-r from-rose-400 to-pink-500 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-md">
+                            <i class="fa-solid fa-gift mr-1"></i> Pacote
+                        </button>
+                    </div>
+
+                    <!-- PODIUM VIEW -->
+                    <div class="grid grid-cols-3 gap-3 items-end pt-8 pb-4 max-w-lg mx-auto w-full bg-gradient-to-b from-rose-50/50 to-pink-100/20 rounded-3xl p-4 border border-rose-100/50 shadow-sm flex-shrink-0">
+                        <!-- 2nd Place -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative">
+                                <span class="absolute -top-3 -right-1 bg-slate-300 text-slate-800 text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-white shadow">2</span>
+                                <img id="podium-2-avatar" src="https://placehold.co/100/cbd5e1/64748b?text=2" class="w-14 h-14 rounded-full border-2 border-slate-300 object-cover shadow-sm">
+                            </div>
+                            <span id="podium-2-name" class="text-xs font-bold mt-2 text-slate-600 truncate max-w-full">Sem Amiga</span>
+                            <span id="podium-2-points" class="text-[10px] font-extrabold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full mt-1">0 fig</span>
+                        </div>
+                        <!-- 1st Place -->
+                        <div class="flex flex-col items-center transform -translate-y-4">
+                            <div class="relative">
+                                <span class="absolute -top-4 -right-1 bg-amber-400 text-white text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full border-2 border-white shadow animate-bounce"><i class="fa-solid fa-crown text-[9px]"></i></span>
+                                <img id="podium-1-avatar" src="https://placehold.co/100/fde047/a16207?text=1" class="w-18 h-18 rounded-full border-4 border-amber-400 object-cover shadow-md">
+                            </div>
+                            <span id="podium-1-name" class="text-sm font-black mt-2 text-rose-700 truncate max-w-full text-center">Nenhuma</span>
+                            <span id="podium-1-points" class="text-xs font-extrabold text-amber-700 bg-amber-100 px-3 py-0.5 rounded-full mt-1">0 fig</span>
+                        </div>
+                        <!-- 3rd Place -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative">
+                                <span class="absolute -top-3 -right-1 bg-amber-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-white shadow">3</span>
+                                <img id="podium-3-avatar" src="https://placehold.co/100/fed7aa/c2410c?text=3" class="w-14 h-14 rounded-full border-2 border-amber-600/60 object-cover shadow-sm">
+                            </div>
+                            <span id="podium-3-name" class="text-xs font-bold mt-2 text-slate-600 truncate max-w-full">Sem Amiga</span>
+                            <span id="podium-3-points" class="text-[10px] font-extrabold text-amber-800 bg-amber-100/50 px-2 py-0.5 rounded-full mt-1">0 fig</span>
+                        </div>
+                    </div>
+
+                    <!-- LEADERBOARD TABLE -->
+                    <div class="bg-white border border-rose-100 rounded-3xl overflow-hidden shadow-sm flex-shrink-0 flex flex-col">
+                        <div class="bg-rose-50/50 border-b border-rose-100 px-4 py-3 flex-shrink-0">
+                            <h3 class="text-xs font-bold text-rose-400 uppercase tracking-wider"><i class="fa-solid fa-ranking-star mr-1"></i> Classificação das Colecionadoras</h3>
+                        </div>
+                        <div id="leaderboard-list" class="divide-y divide-rose-50/60 overflow-y-auto custom-scrollbar flex-grow max-h-96">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- CHAT / WALL FOR MEMES -->
+                    <div class="bg-white border border-rose-100 rounded-3xl p-4 shadow-sm flex flex-col min-h-[300px] flex-shrink-0">
+                        <h3 class="text-sm font-bold text-slate-700 mb-2 flex items-center flex-shrink-0"><i class="fa-regular fa-comment-dots text-rose-500 mr-2"></i> Mural do Girls Day</h3>
+                        
+                        <!-- Message Container -->
+                        <div id="chat-messages" class="flex-grow overflow-y-auto space-y-3 mb-3 pr-1 text-xs custom-scrollbar max-h-64">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Message Input Form -->
+                        <form id="chat-form" onsubmit="sendChatMessage(event)" class="flex items-center space-x-2 border-t border-rose-100 pt-3 flex-shrink-0">
+                            <input type="text" id="chat-input" required placeholder="Fofoque ou comente sobre as figurinhas..." 
+                                class="flex-grow px-4 py-2 bg-rose-50/50 border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300 text-xs">
+                            <button type="submit" class="bg-rose-500 hover:bg-rose-600 text-white p-2 px-4 rounded-xl font-bold text-xs transition-colors">
+                                Enviar <i class="fa-solid fa-paper-plane ml-1"></i>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- =============== TAB: MEU ÁLBUM =============== -->
+                <section id="tab-album" class="tab-content hidden flex-grow flex flex-col space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-shrink-0">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-rose-600">Meu Álbum Coletivo</h2>
+                            <p class="text-xs text-rose-400">Clique nas figurinhas repetidas para enviá-las para a central de trocas!</p>
+                        </div>
+                        
+                        <!-- Rarity Filter tabs -->
+                        <div class="flex space-x-1.5 bg-rose-50 p-1 rounded-xl self-start border border-rose-100 flex-shrink-0">
+                            <button onclick="filterAlbum('all')" id="filter-all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 transition-all bg-white shadow-sm">Todas</button>
+                            <button onclick="filterAlbum('comum')" id="filter-comum" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-rose-600 transition-all">Comuns</button>
+                            <button onclick="filterAlbum('rara')" id="filter-rara" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-rose-600 transition-all">Raras</button>
+                            <button onclick="filterAlbum('legend')" id="filter-legend" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-rose-600 transition-all">Legends</button>
+                        </div>
+                    </div>
+
+                    <!-- STICKER GRID -->
+                    <div id="sticker-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 pr-1 pb-10">
+                        <!-- Populated dynamically -->
+                    </div>
+                </section>
+
+                <!-- =============== TAB: TRADES (CENTRAL DE TROCAS) =============== -->
+                <section id="tab-trades" class="tab-content hidden flex-grow flex flex-col space-y-6">
+                    <div class="flex justify-between items-center flex-shrink-0">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-rose-600">Central de Trocas</h2>
+                            <p class="text-xs text-rose-400">Troque repetidas com as suas amigas para completar o álbum juntas!</p>
+                        </div>
+                        <!-- Create Trade Offer button -->
+                        <button onclick="openTradeOfferModal()" class="bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md hover:brightness-105 active:scale-95 transition-all">
+                            <i class="fa-solid fa-plus mr-1"></i> Propor Troca
+                        </button>
+                    </div>
+
+                    <!-- ACTIVE SYSTEM OFFERS -->
+                    <div class="bg-white border border-rose-100 rounded-3xl p-4 shadow-sm flex-grow flex flex-col">
+                        <h3 class="text-sm font-bold text-slate-700 mb-4 flex-shrink-0"><i class="fa-solid fa-right-left text-rose-500 mr-2"></i> Ofertas no Mural</h3>
+                        
+                        <div id="trades-list" class="space-y-3">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =============== TAB: ADMIN PANEL =============== -->
+                <section id="tab-admin" class="tab-content hidden flex-grow flex flex-col space-y-6">
+                    <div class="flex-shrink-0">
+                        <h2 class="text-2xl font-extrabold text-rose-600"><i class="fa-solid fa-crown text-amber-500 mr-2"></i>Painel Secreto da Administradora</h2>
+                        <p class="text-xs text-rose-400">Controles de criação de figurinhas, distribuição de presentes e gerenciamento permanente</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 flex-shrink-0">
+                        <!-- Left Column: Create Sticker -->
+                        <div class="bg-white border border-rose-100 rounded-3xl p-5 shadow-sm space-y-4">
+                            <h3 class="text-sm font-bold text-rose-700 flex items-center border-b border-rose-50 pb-2"><i class="fa-solid fa-wand-magic-sparkles mr-2 text-pink-500"></i> Criar Nova Figurinha</h3>
+                            
+                            <form id="create-sticker-form" onsubmit="handleCreateSticker(event)" class="space-y-3 text-xs">
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1 pl-1">Título da Figurinha</label>
+                                    <input type="text" id="sticker-title" required placeholder="Ex: Rindo até chorar na balada" 
+                                        class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block font-semibold text-slate-600 mb-1 pl-1">Raridade</label>
+                                        <select id="sticker-rarity" class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300">
+                                            <option value="comum">Comum (Chance: 97%)</option>
+                                            <option value="rara">Rara (Chance: 8%)</option>
+                                            <option value="legend">Legend (Chance: 3%)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block font-semibold text-slate-600 mb-1 pl-1">Número</label>
+                                        <input type="number" id="sticker-number" required placeholder="Ex: 13" 
+                                            class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1 pl-1">Descrição do Momento</label>
+                                    <textarea id="sticker-desc" rows="2" placeholder="Descreva esse momento icônico do Girls Day..." 
+                                        class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300"></textarea>
+                                </div>
+                                
+                                <div class="border-t border-rose-50 pt-2 space-y-2">
+                                    <span class="block font-bold text-slate-600 mb-1">Imagem da Figurinha</span>
+                                    <div class="flex flex-col space-y-2">
+                                        <input type="text" id="sticker-img-url" placeholder="URL da foto (ou selecione da galeria abaixo)" 
+                                            class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300">
+                                        
+                                        <label for="sticker-img-file" class="w-full py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold rounded-xl text-center cursor-pointer transition-colors text-xs flex items-center justify-center space-x-1">
+                                            <i class="fa-solid fa-file-image"></i>
+                                            <span>Escolher da Galeria do Celular/PC</span>
+                                        </label>
+                                        <input type="file" id="sticker-img-file" accept="image/*" class="hidden" onchange="handleStickerImageUpload(event)">
+                                    </div>
+                                    
+                                    <!-- Gemini AI Generation Feature inside Album -->
+                                    <button type="button" onclick="generateStickerWithAI()" class="w-full py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-md flex items-center justify-center space-x-2 transition-all">
+                                        <i class="fa-solid fa-robot"></i>
+                                        <span>Gerar Ilustração com IA (Imagen 4)</span>
+                                    </button>
+                                    <div id="ai-generation-status" class="hidden text-center text-[10px] text-amber-600 font-bold animate-pulse">
+                                        <i class="fa-solid fa-spinner animate-spin mr-1"></i> Criando arte mística com Inteligência Artificial...
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl shadow-lg transition-all text-center">
+                                    Adicionar Figurinha no Álbum
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Right Column: Send Stickers & Packs -->
+                        <div class="bg-white border border-rose-100 rounded-3xl p-5 shadow-sm space-y-4 flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <h3 class="text-sm font-bold text-rose-700 flex items-center border-b border-rose-50 pb-2"><i class="fa-solid fa-gift mr-2 text-pink-500"></i> Enviar Pacotes & Brindes</h3>
+                                
+                                <div class="space-y-3 text-xs">
+                                    <div>
+                                        <label class="block font-semibold text-slate-600 mb-1 pl-1">Escolher Amiga Recebedora</label>
+                                        <select id="send-reward-recipient" class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none">
+                                            <!-- Dynamically filled with player list -->
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <button onclick="sendPresent('pack')" class="py-3 bg-gradient-to-br from-pink-400 to-rose-500 text-white font-bold rounded-xl shadow-sm hover:brightness-105 active:scale-95 transition-all text-center flex flex-col items-center justify-center space-y-1">
+                                            <i class="fa-solid fa-box-archive text-xl"></i>
+                                            <span>Enviar Pacotinho (2 Fig.)</span>
+                                        </button>
+                                        <button onclick="sendPresent('legendary')" class="py-3 bg-gradient-to-br from-amber-400 to-yellow-600 text-white font-bold rounded-xl shadow-sm hover:brightness-105 active:scale-95 transition-all text-center flex flex-col items-center justify-center space-y-1">
+                                            <i class="fa-solid fa-crown text-xl animate-bounce"></i>
+                                            <span>Enviar Legend Direta</span>
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Debug trigger to bypass own cooldown -->
+                                    <div class="pt-4 border-t border-rose-100">
+                                        <button onclick="resetMyCooldown()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-[10px] text-center transition-colors">
+                                            <i class="fa-solid fa-clock-rotate-left mr-1"></i> Resetar Meu Cooldown Diário (ADM)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100">
+                                <h4 class="text-xs font-bold text-rose-800 mb-1">Como ADM você pode:</h4>
+                                <ul class="text-[10px] text-rose-600 space-y-1 list-disc pl-3">
+                                    <li>Criar novas figurinhas que entram de fato no catálogo de todas.</li>
+                                    <li>Premiar aquela amiga que fez algo engraçado com pacotes.</li>
+                                    <li>Deletar permanentemente figurinhas de todos os álbuns.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seção Exclusiva de Gerenciamento de Figurinhas (Apenas ADM) -->
+                    <div class="bg-white border border-rose-100 rounded-3xl p-5 shadow-sm space-y-4 flex-grow flex flex-col">
+                        <h3 class="text-sm font-bold text-rose-700 flex items-center border-b border-rose-50 pb-2 flex-shrink-0">
+                            <i class="fa-solid fa-folder-open mr-2 text-pink-500"></i> Gerenciar Catálogo de Figurinhas
+                        </h3>
+                        <p class="text-[10px] text-slate-400 font-medium flex-shrink-0">As ações feitas aqui removem a figurinha definitivamente do servidor, anulando-a em todos os álbuns existentes.</p>
+                        <div id="admin-stickers-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pr-1 pb-4">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- =============== GLOBAL COMPONENT MODALS =============== -->
+
+    <!-- 1. PACK OPENING MODAL -->
+    <div id="pack-opening-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="w-full max-w-sm text-center flex flex-col items-center justify-center animate-fade-in">
+            
+            <!-- PACK wrapper -->
+            <div id="packet-container" class="relative cursor-pointer transition-transform duration-500 active:scale-95 animate-float mb-6" onclick="tearPackOpen()">
+                <!-- Floating star particles for effect -->
+                <div class="absolute -top-6 -left-6 text-amber-300 text-xl animate-pulse"><i class="fa-solid fa-star"></i></div>
+                <div class="absolute -bottom-6 -right-6 text-pink-400 text-xl animate-pulse"><i class="fa-solid fa-sparkles"></i></div>
+                
+                <!-- Front Graphic of Packet -->
+                <div id="packet-graphic" class="w-48 h-72 bg-gradient-to-tr from-rose-400 via-pink-500 to-orange-400 rounded-3xl p-1 shadow-2xl shadow-pink-500/30 flex flex-col border border-white/40">
+                    <div class="flex-grow bg-rose-50/10 rounded-2xl p-4 flex flex-col justify-between border border-white/20 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-white/5 skew-y-12 transform scale-150 pointer-events-none"></div>
+                        
+                        <div class="text-left text-[10px] font-black text-rose-100 uppercase tracking-widest">GIRLSDAY CLUB</div>
+                        
+                        <div class="flex flex-col items-center">
+                            <i class="fa-solid fa-wand-magic-sparkles text-5xl text-white drop-shadow-md mb-2"></i>
+                            <h2 class="text-2xl font-black text-white tracking-wide drop-shadow-md">PACOTE</h2>
+                            <span class="text-[10px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full uppercase tracking-wider">Mágico</span>
+                        </div>
+                        
+                        <div class="text-xs text-white/80 font-bold">Toque para Rasgar !</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARDS REVEAL AREA -->
+            <div id="revealed-cards-area" class="hidden flex-col items-center space-y-6 w-full">
+                <h3 class="text-xl font-bold text-white">Suas Figurinhas Novas! ✨</h3>
+                
+                <!-- Display row of cards -->
+                <div id="opened-cards-row" class="flex justify-center space-x-3 w-full overflow-x-auto no-scrollbar py-2">
+                    <!-- Populated programmatically -->
+                </div>
+
+                <button onclick="closePackOpeningModal()" class="px-6 py-2.5 bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold rounded-2xl shadow-lg hover:brightness-110 active:scale-95 transition-all text-xs">
+                    Colecionar e Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STICKER ACTION MODAL -->
+    <div id="sticker-detail-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full border border-rose-100 shadow-2xl">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="font-bold text-slate-800 text-lg">Detalhes da Figurinha</h3>
+                <button onclick="closeStickerDetailModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div id="modal-sticker-container" class="flex flex-col items-center mb-6">
+                <!-- Inner card template showing custom visual of card -->
+            </div>
+
+            <div id="modal-sticker-actions" class="space-y-2">
+                <!-- Populate buttons dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. CREATE TRADE REQUEST MODAL -->
+    <div id="create-trade-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full border border-rose-100 shadow-2xl space-y-4 text-xs">
+            <div class="flex justify-between items-start">
+                <h3 class="font-outfit font-bold text-slate-800 text-base">Propor Nova Troca</h3>
+                <button onclick="closeTradeOfferModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <form id="trade-offer-form" onsubmit="handlePostTrade(event)" class="space-y-4">
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Qual figurinha você quer dar? (Sua repetida)</label>
+                    <select id="trade-give-select" class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none">
+                        <!-- Populated with repeats of current player -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Qual figurinha você quer receber?</label>
+                    <select id="trade-receive-select" class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none">
+                        <!-- Populated with all stickers of album -->
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl shadow-lg text-center transition-all">
+                    Publicar Proposta
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. DELETE CONFIRMATION MODAL -->
+    <div id="delete-confirm-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full border border-rose-100 shadow-2xl text-center space-y-4">
+            <div class="inline-flex items-center justify-center w-12 h-12 bg-rose-100 rounded-full text-rose-500 text-xl">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="font-outfit font-bold text-slate-800 text-lg">Apagar Figurinha?</h3>
+            <p id="delete-modal-text" class="text-xs text-slate-500 leading-relaxed"></p>
+            <div class="flex space-x-3 pt-2">
+                <button onclick="closeDeleteConfirmModal()" class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-colors">
+                    Cancelar
+                </button>
+                <button id="confirm-delete-btn" class="w-1/2 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-xs transition-colors shadow">
+                    Sim, Apagar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. EDIT PROFILE MODAL -->
+    <div id="edit-profile-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full border border-rose-100 shadow-2xl space-y-4 text-xs">
+            <div class="flex justify-between items-start">
+                <h3 class="font-outfit font-bold text-slate-800 text-base">Editar Perfil</h3>
+                <button onclick="closeEditProfileModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="flex flex-col items-center space-y-3">
+                <div class="relative group cursor-pointer" onclick="document.getElementById('modal-avatar-upload').click()" title="Escolher foto de perfil">
+                    <img id="edit-modal-avatar-preview" src="https://placehold.co/100/fda4af/ffffff?text=U" class="w-20 h-20 rounded-full border-2 border-rose-300 object-cover shadow-sm group-hover:brightness-90 transition-all">
+                    <div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-camera text-white text-sm"></i>
+                    </div>
+                    <input type="file" id="modal-avatar-upload" accept="image/*" class="hidden" onchange="previewModalAvatar(event)">
+                </div>
+                <span class="text-[10px] text-slate-400 font-semibold">Toque na imagem para carregar da galeria</span>
+            </div>
+            <div class="space-y-1">
+                <label class="block font-bold text-slate-600 pl-1">Seu Nome de Usuária</label>
+                <input type="text" id="edit-profile-name-input" placeholder="Seu apelido fofo" class="w-full px-3 py-2 bg-rose-50/40 border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300 text-xs">
+            </div>
+            <button onclick="saveProfileChanges()" class="w-full py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl shadow-lg text-center transition-all">
+                Salvar Alterações <i class="fa-solid fa-check ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOASTS NOTIFIER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 space-y-2 z-50 max-w-xs w-full pointer-events-none">
+        <!-- Toast elements created dynamically -->
+    </div>
+
+    <!-- ================= JAVASCRIPT GAME LOGIC & FIREBASE SYNCHRONIZER ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Config with safe fallbacks for local test scenarios
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "mock-api-key",
+                authDomain: "mock-auth-domain",
+                projectId: "mock-project-id",
+                storageBucket: "mock-storage-bucket",
+                messagingSenderId: "mock-sender-id",
+                appId: "mock-app-id"
+            };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'girlsday-album-id';
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // --- GLOBAL IN-MEMORY STATE SYSTEM ---
+        window.state = {
+            activeUserId: null, // Will hold current email address (acting as doc ID)
+            users: {},          // Local synchronized cache of profiles
+            stickers: [],       // Local synchronized cache of stickers
+            inventories: {},    // Local synchronized cache of inventories (mapping: user_email -> {stickerId -> count})
+            trades: [],         // Local synchronized cache of active trades
+            mural: [],          // Local synchronized cache of mural chat messages
+            currentFilter: "all"
+        };
+
+        // Rarity rules explicitly requested: Common weight=97, Rare weight=8, Legend weight=3. Total: 108.
+        const CHANCE_LEGEND = 3;
+        const CHANCE_RARE = 8;
+        const CHANCE_COMMON = 97;
+        const TOTAL_WEIGHT = CHANCE_LEGEND + CHANCE_RARE + CHANCE_COMMON; // 108
+
+        // Define paths safely based on RULE 1: /artifacts/{appId}/public/data/{collectionName}
+        const usersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'users');
+        const stickersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'stickers');
+        const tradesColRef = collection(db, 'artifacts', appId, 'public', 'data', 'trades');
+        const muralColRef = collection(db, 'artifacts', appId, 'public', 'data', 'mural');
+
+        let isDatabaseInitialized = false;
+
+        async function setupFirestoreSync() {
+            // Stickers observer
+            onSnapshot(stickersColRef, (snapshot) => {
+                const stickersList = [];
+                snapshot.forEach(doc => {
+                    stickersList.push({ id: doc.id, ...doc.data() });
+                });
+                // Sort by number
+                window.state.stickers = stickersList.sort((a, b) => (a.number || 0) - (b.number || 0));
+                
+                // Note: seedDefaultCatalog is completely removed to respect "não tenha nenhuma figurinha já criada"
+
+                if (window.state.activeUserId) {
+                    refreshUI();
+                }
+            }, (error) => console.error("Stickers sync error:", error));
+
+            // Users & Inventories observer (Always recalculates and orders ranking dynamically)
+            onSnapshot(usersColRef, (snapshot) => {
+                const usersCache = {};
+                const inventoriesCache = {};
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    const email = docSnap.id;
+                    usersCache[email] = {
+                        id: email,
+                        name: data.name || email,
+                        avatar: data.avatar || "https://placehold.co/100/fda4af/ffffff?text=U",
+                        isAdmin: data.isAdmin || false,
+                        lastClaimedPack: data.lastClaimedPack || 0
+                    };
+                    inventoriesCache[email] = data.inventory || {};
+                });
+                window.state.users = usersCache;
+                window.state.inventories = inventoriesCache;
+
+                if (window.state.activeUserId) {
+                    refreshUI();
+                    updateDailyCooldownDisplay();
+                }
+            }, (error) => console.error("Users sync error:", error));
+
+            // Trades observer
+            onSnapshot(tradesColRef, (snapshot) => {
+                const tradesList = [];
+                snapshot.forEach(doc => {
+                    tradesList.push({ id: doc.id, ...doc.data() });
+                });
+                window.state.trades = tradesList;
+
+                if (window.state.activeUserId) {
+                    refreshUI();
+                }
+            }, (error) => console.error("Trades sync error:", error));
+
+            // Mural observer
+            onSnapshot(muralColRef, (snapshot) => {
+                const msgs = [];
+                snapshot.forEach(doc => {
+                    msgs.push({ id: doc.id, ...doc.data() });
+                });
+                // Sort messages in memory
+                window.state.mural = msgs.sort((a, b) => (a.timeRaw || 0) - (b.timeRaw || 0));
+
+                if (window.state.activeUserId) {
+                    refreshUI();
+                }
+            }, (error) => console.error("Mural sync error:", error));
+        }
+
+        // --- AUTH PROTOCOLS BEFORE QUERIES (RULE 3) ---
+        async function initializeAuthAndDatabase() {
+            updateConnectionStatus("connecting");
+            try {
+                let userCredential;
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    userCredential = await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    userCredential = await signInAnonymously(auth);
+                }
+                const fbUser = userCredential.user;
+                console.log("Authenticated successfully inside Firebase environment:", fbUser.uid);
+                
+                // Set up listeners once authenticated
+                await setupFirestoreSync();
+                isDatabaseInitialized = true;
+                
+                updateConnectionStatus("connected");
+                // Allow user to click enter
+                document.getElementById('btn-login-submit').disabled = false;
+            } catch (error) {
+                console.warn("Could not initiate official cloud auth. Running with fully robust simulated fallbacks.", error);
+                updateConnectionStatus("offline");
+                setupFallbackSimulation();
+            }
+        }
+
+        function updateConnectionStatus(status) {
+            const loginBadge = document.getElementById('login-connection-badge');
+            const appBadge = document.getElementById('app-connection-badge');
+            
+            let htmlContent = "";
+            if (status === "connecting") {
+                htmlContent = `<i class="fa-solid fa-circle-notch animate-spin mr-1"></i> Conectando...`;
+                if (loginBadge) {
+                    loginBadge.className = "inline-flex items-center space-x-1 px-3 py-1 rounded-full text-[9px] font-bold bg-amber-100 text-amber-700 border border-amber-200 shadow-sm";
+                    loginBadge.innerHTML = htmlContent;
+                }
+                if (appBadge) {
+                    appBadge.className = "inline-flex items-center space-x-1 px-3 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 border border-amber-200";
+                    appBadge.innerHTML = htmlContent;
+                }
+            } else if (status === "connected") {
+                htmlContent = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping mr-1.5"></span> Conectado à Nuvem (Salvo de Fato)`;
+                if (loginBadge) {
+                    loginBadge.className = "inline-flex items-center space-x-1 px-3 py-1 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm";
+                    loginBadge.innerHTML = htmlContent;
+                }
+                if (appBadge) {
+                    appBadge.className = "inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+                    appBadge.innerHTML = htmlContent;
+                }
+            } else {
+                htmlContent = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Modo Offline (Simulado)`;
+                if (loginBadge) {
+                    loginBadge.className = "inline-flex items-center space-x-1 px-3 py-1 rounded-full text-[9px] font-bold bg-rose-100 text-rose-700 border border-rose-200 shadow-sm";
+                    loginBadge.innerHTML = htmlContent;
+                }
+                if (appBadge) {
+                    appBadge.className = "inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200";
+                    appBadge.innerHTML = htmlContent;
+                }
+            }
+        }
+
+        window.handleLogin = async function(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
+            const passwordInput = document.getElementById('login-password').value.trim();
+
+            if (passwordInput !== "GIRLSDAY") {
+                showToast("Senha mística incorreta! Tente 'GIRLSDAY'", "error");
+                return;
+            }
+
+            const isAdmin = (emailInput === "laravieiravieira221@gmail.com");
+            window.state.activeUserId = emailInput;
+
+            if (isDatabaseInitialized) {
+                try {
+                    const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', emailInput);
+                    const docSnap = await getDoc(userDocRef);
+
+                    if (!docSnap.exists()) {
+                        // NEW ACCOUNT CREATION - Get 3 random stickers as a welcome gift!
+                        const nameParts = emailInput.split('@')[0];
+                        const capitalizedName = nameParts.charAt(0).toUpperCase() + nameParts.slice(1);
+                        
+                        // Select 3 random welcome stickers using precise rarity weights
+                        const initialInventory = {};
+                        const welcomeStickers = [];
+                        
+                        if (window.state.stickers.length > 0) {
+                            for (let i = 0; i < 3; i++) {
+                                const roll = Math.random() * TOTAL_WEIGHT;
+                                let rarity = "comum";
+                                if (roll < CHANCE_LEGEND) rarity = "legend";
+                                else if (roll < (CHANCE_LEGEND + CHANCE_RARE)) rarity = "rara";
+                                
+                                let matching = window.state.stickers.filter(s => s.rarity === rarity);
+                                if (matching.length === 0) matching = window.state.stickers;
+                                
+                                const chosen = matching[Math.floor(Math.random() * matching.length)];
+                                if (chosen) {
+                                    initialInventory[chosen.id] = (initialInventory[chosen.id] || 0) + 1;
+                                    welcomeStickers.push(chosen);
+                                }
+                            }
+                        }
+
+                        const newUserPayload = {
+                            name: capitalizedName + (isAdmin ? " (ADM)" : ""),
+                            avatar: `https://placehold.co/100/fecdd3/e11d48?text=${capitalizedName[0]}`,
+                            isAdmin: isAdmin,
+                            inventory: initialInventory,
+                            lastClaimedPack: Date.now() // Users start their wait timer immediately for the next claim
+                        };
+
+                        await setDoc(userDocRef, newUserPayload);
+                        
+                        // Show visual reveal modal for the 3 stickers
+                        if (welcomeStickers.length > 0) {
+                            setTimeout(() => {
+                                showWelcomeStickersModal(welcomeStickers);
+                            }, 500);
+                        } else {
+                            showToast(`Seu perfil foi registrado de fato na nuvem! Bem-vinda, ${capitalizedName}!`, "success");
+                        }
+                    } else {
+                        showToast(`Sincronizado de volta!`, "success");
+                    }
+                } catch (error) {
+                    console.error("Login creation error:", error);
+                }
+            } else {
+                // Local simulation login
+                if (!window.state.users[emailInput]) {
+                    const nameParts = emailInput.split('@')[0];
+                    const capitalizedName = nameParts.charAt(0).toUpperCase() + nameParts.slice(1);
+                    window.state.users[emailInput] = {
+                        id: emailInput,
+                        name: capitalizedName + (isAdmin ? " (ADM)" : ""),
+                        avatar: `https://placehold.co/100/fecdd3/e11d48?text=${capitalizedName[0]}`,
+                        isAdmin: isAdmin,
+                        lastClaimedPack: Date.now()
+                    };
+                    window.state.inventories[emailInput] = {};
+                }
+                showToast(`Entrando em modo de simulação offline.`, "success");
+            }
+
+            // Strictly show the main panel ONLY when verified
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-view').classList.remove('hidden');
+
+            initAppSession();
+        };
+
+        window.showWelcomeStickersModal = function(stickers) {
+            tempPendingPackContent = stickers;
+            document.getElementById('packet-graphic').style.display = 'none';
+            renderRevealedCardsNoUpdate(); 
+            document.getElementById('revealed-cards-area').classList.remove('hidden');
+            document.getElementById('pack-opening-modal').classList.remove('hidden');
+            showToast("Bem-vinda! Como presente de boas-vindas você ganhou suas primeiras 3 figurinhas! 💝", "success");
+        }
+
+        // Note: seedDefaultCatalog is completely removed to respect "não tenha nenhuma figurinha já criada"
+
+        window.handleStickerImageUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                document.getElementById('sticker-img-url').value = base64;
+                showToast("Imagem da galeria carregada com sucesso!", "success");
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // --- SESSION WORKFLOW INITIALIZATION ---
+        function initAppSession() {
+            const email = window.state.activeUserId;
+            const currentUser = window.state.users[email];
+            if (!currentUser) return;
+            
+            // Render Profile Card
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-avatar').src = currentUser.avatar;
+            
+            const badge = document.getElementById('user-badge');
+            badge.textContent = currentUser.isAdmin ? "Dona do Álbum (ADM)" : "Amiga";
+            
+            if (currentUser.isAdmin) {
+                badge.className = "inline-block text-[10px] bg-amber-100 text-amber-700 font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider";
+                document.getElementById('btn-tab-admin').classList.remove('hidden');
+                document.getElementById('btn-tab-admin-mobile').classList.remove('hidden');
+            } else {
+                badge.className = "inline-block text-[10px] bg-rose-100 text-rose-600 font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider";
+                document.getElementById('btn-tab-admin').classList.add('hidden');
+                document.getElementById('btn-tab-admin-mobile').classList.add('hidden');
+                if (currentActiveTab === 'admin') {
+                    changeTab('ranking');
+                }
+            }
+
+            refreshUI();
+        }
+
+        let tempModalAvatarBase64 = null;
+
+        window.openEditProfileModal = function() {
+            const email = window.state.activeUserId;
+            const currentUser = window.state.users[email];
+            if (!currentUser) return;
+
+            document.getElementById('edit-profile-name-input').value = currentUser.name;
+            document.getElementById('edit-modal-avatar-preview').src = currentUser.avatar;
+            tempModalAvatarBase64 = currentUser.avatar;
+
+            document.getElementById('edit-profile-modal').classList.remove('hidden');
+        };
+
+        window.closeEditProfileModal = function() {
+            document.getElementById('edit-profile-modal').classList.add('hidden');
+            tempModalAvatarBase64 = null;
+        };
+
+        window.previewModalAvatar = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                tempModalAvatarBase64 = e.target.result;
+                document.getElementById('edit-modal-avatar-preview').src = tempModalAvatarBase64;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveProfileChanges = async function() {
+            const email = window.state.activeUserId;
+            const newName = document.getElementById('edit-profile-name-input').value.trim();
+            
+            if (!newName) {
+                showToast("O nome de usuária não pode ser vazio!", "error");
+                return;
+            }
+
+            const updatedData = {
+                name: newName,
+                avatar: tempModalAvatarBase64 || "https://placehold.co/100/fda4af/ffffff?text=U"
+            };
+
+            if (isDatabaseInitialized) {
+                try {
+                    const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', email);
+                    await updateDoc(userDocRef, updatedData);
+                    showToast("Perfil atualizado e salvo na nuvem com sucesso! ✨", "success");
+                } catch (err) {
+                    console.error("Failed to save profile changes:", err);
+                    showToast("Erro ao salvar alterações no servidor.", "error");
+                }
+            } else {
+                if (window.state.users[email]) {
+                    window.state.users[email].name = newName;
+                    window.state.users[email].avatar = updatedData.avatar;
+                    showToast("Perfil alterado localmente (Simulação Offline).", "success");
+                    refreshUI();
+                }
+            }
+
+            // Reflect changes in local UI displays instantly
+            document.getElementById('user-name').textContent = newName;
+            document.getElementById('user-avatar').src = updatedData.avatar;
+
+            closeEditProfileModal();
+        };
+
+        function refreshUI() {
+            fillRecipientSelect();
+            updateAlbumCompletitude();
+            renderRanking();
+            renderAlbumGrid();
+            renderTradesList();
+            renderChatMural();
+
+            const email = window.state.activeUserId;
+            const currentUser = window.state.users[email];
+            if (currentUser && currentUser.isAdmin) {
+                renderAdminStickersList();
+            }
+        }
+
+        // --- NAVIGATION TABS CONTROLLER ---
+        let currentActiveTab = 'ranking';
+        window.changeTab = function(tabName) {
+            currentActiveTab = tabName;
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-rose-50', 'text-rose-600');
+                btn.classList.add('text-slate-600');
+            });
+            
+            const activeBtn = document.getElementById(`btn-tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'bg-rose-50', 'text-rose-600');
+                activeBtn.classList.remove('text-slate-600');
+            }
+
+            document.querySelectorAll('.tab-content').forEach(view => {
+                view.classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+        };
+
+        // --- ALBUM CALCULATIONS & PROGRESS TRACKER ---
+        function updateAlbumCompletitude() {
+            const email = window.state.activeUserId;
+            const inventory = window.state.inventories[email] || {};
+            const totalStickers = window.state.stickers.length;
+            
+            let uniqueOwned = 0;
+            let duplicates = 0;
+            
+            window.state.stickers.forEach(sticker => {
+                const count = inventory[sticker.id] || 0;
+                if (count > 0) {
+                    uniqueOwned++;
+                    duplicates += (count - 1);
+                }
+            });
+
+            const completionPercent = totalStickers > 0 ? Math.round((uniqueOwned / totalStickers) * 100) : 0;
+            
+            document.getElementById('completion-text').textContent = `${completionPercent}%`;
+            document.getElementById('completion-bar').style.width = `${completionPercent}%`;
+            document.getElementById('completion-count').textContent = `${uniqueOwned}/${totalStickers} Figurinhas`;
+            document.getElementById('duplicate-count').textContent = `${duplicates} Repetidas`;
+        }
+
+        function renderRanking() {
+            const listContainer = document.getElementById('leaderboard-list');
+            if (!listContainer) return;
+            listContainer.innerHTML = '';
+
+            const rankingData = Object.values(window.state.users).map(user => {
+                const inventory = window.state.inventories[user.id] || {};
+                let uniqueOwned = 0;
+                let totalStickers = 0;
+
+                window.state.stickers.forEach(st => {
+                    if ((inventory[st.id] || 0) > 0) {
+                        uniqueOwned++;
+                        totalStickers += inventory[st.id];
+                    }
+                });
+
+                return {
+                    user,
+                    score: uniqueOwned,
+                    totalCount: totalStickers
+                };
+            }).sort((a, b) => b.score - a.score || b.totalCount - a.totalCount);
+
+            // Populate Podium
+            if (rankingData[0]) {
+                document.getElementById('podium-1-name').textContent = rankingData[0].user.name;
+                document.getElementById('podium-1-points').textContent = `${rankingData[0].score} un.`;
+                document.getElementById('podium-1-avatar').src = rankingData[0].user.avatar;
+            } else {
+                document.getElementById('podium-1-name').textContent = "Vazio";
+                document.getElementById('podium-1-points').textContent = `0 un.`;
+            }
+            if (rankingData[1]) {
+                document.getElementById('podium-2-name').textContent = rankingData[1].user.name;
+                document.getElementById('podium-2-points').textContent = `${rankingData[1].score} un.`;
+                document.getElementById('podium-2-avatar').src = rankingData[1].user.avatar;
+            } else {
+                document.getElementById('podium-2-name').textContent = "Vazio";
+                document.getElementById('podium-2-points').textContent = `0 un.`;
+            }
+            if (rankingData[2]) {
+                document.getElementById('podium-3-name').textContent = rankingData[2].user.name;
+                document.getElementById('podium-3-points').textContent = `${rankingData[2].score} un.`;
+                document.getElementById('podium-3-avatar').src = rankingData[2].user.avatar;
+            } else {
+                document.getElementById('podium-3-name').textContent = "Vazio";
+                document.getElementById('podium-3-points').textContent = `0 un.`;
+            }
+
+            rankingData.forEach((data, index) => {
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between px-4 py-3.5 hover:bg-rose-50/20 transition-all";
+                
+                let positionBadge = `<span class="font-bold text-xs w-6 text-slate-400">${index + 1}º</span>`;
+                if (index === 0) positionBadge = `<span class="font-bold text-xs w-6 text-amber-500"><i class="fa-solid fa-crown"></i></span>`;
+                else if (index === 1) positionBadge = `<span class="font-bold text-xs w-6 text-slate-400"><i class="fa-solid fa-medal"></i></span>`;
+                else if (index === 2) positionBadge = `<span class="font-bold text-xs w-6 text-amber-600"><i class="fa-solid fa-medal"></i></span>`;
+
+                row.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        ${positionBadge}
+                        <img src="${data.user.avatar}" class="w-8 h-8 rounded-full object-cover">
+                        <span class="font-semibold text-xs text-slate-700">${data.user.name}</span>
+                        ${data.user.isAdmin ? '<span class="text-[9px] bg-amber-100 text-amber-600 font-bold px-1.5 rounded">ADM</span>' : ''}
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="text-xs font-black text-rose-500">${data.score}</span>
+                        <span class="text-[10px] text-slate-400">coladas (${data.totalCount} tot.)</span>
+                    </div>
+                `;
+                listContainer.appendChild(row);
+            });
+        }
+
+        function renderChatMural() {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            window.state.mural.forEach(post => {
+                const user = window.state.users[post.userId];
+                const avatar = user ? user.avatar : "https://placehold.co/100/fecdd3/e11d48?text=S";
+                const name = user ? user.name : (post.userId === "u_admin" ? "SISTEMA" : "Amiga");
+
+                const card = document.createElement('div');
+                card.className = "bg-rose-50/50 rounded-2xl p-3 border border-rose-100/30 flex items-start space-x-2.5 max-w-[90%]";
+                card.innerHTML = `
+                    <img src="${avatar}" class="w-7 h-7 rounded-full object-cover shadow-sm">
+                    <div class="space-y-0.5">
+                        <div class="flex items-baseline space-x-1.5">
+                            <span class="font-bold text-slate-700 text-xs">${name}</span>
+                            <span class="text-[9px] text-slate-400">${post.timestamp}</span>
+                        </div>
+                        <p class="text-slate-600 text-[11px] leading-relaxed">${post.text}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        window.sendChatMessage = async function(event) {
+            event.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+            const msgObj = {
+                userId: window.state.activeUserId,
+                text: text,
+                timestamp: timeStr,
+                timeRaw: Date.now()
+            };
+
+            if (isDatabaseInitialized) {
+                try {
+                    await addDoc(muralColRef, msgObj);
+                } catch (e) {
+                    console.error("Failed to post message:", e);
+                }
+            } else {
+                window.state.mural.push({ id: "m_" + Date.now(), ...msgObj });
+                renderChatMural();
+            }
+
+            input.value = '';
+        };
+
+        // --- 2. ALBUM MODULES ---
+        window.filterAlbum = function(rarity) {
+            window.state.currentFilter = rarity;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-white', 'shadow-sm', 'text-rose-600');
+                btn.classList.add('text-slate-500');
+            });
+            document.getElementById(`filter-${rarity}`).classList.add('active', 'bg-white', 'shadow-sm', 'text-rose-600');
+            renderAlbumGrid();
+        };
+
+        function renderAlbumGrid() {
+            const grid = document.getElementById('sticker-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const inventory = window.state.inventories[window.state.activeUserId] || {};
+            const list = window.state.stickers.filter(s => window.state.currentFilter === 'all' || s.rarity === window.state.currentFilter);
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400 text-xs">Nenhuma figurinha nesta categoria por enquanto.</div>`;
+                return;
+            }
+
+            list.forEach(sticker => {
+                const count = inventory[sticker.id] || 0;
+                const isOwned = count > 0;
+                
+                const card = document.createElement('div');
+                card.onclick = () => openStickerDetail(sticker);
+                card.className = "relative rounded-2xl aspect-[3/4] flex flex-col p-2.5 transition-all cursor-pointer transform hover:scale-[1.03] select-none ";
+                
+                let borderClass = "border border-rose-100 bg-white shadow-xs";
+                if (isOwned) {
+                    if (sticker.rarity === 'legend') borderClass = "bg-legendary-glow border-2 border-amber-300 text-white shadow-md";
+                    else if (sticker.rarity === 'rara') borderClass = "bg-rare-glow border border-slate-300 text-slate-800";
+                    else borderClass = "bg-white border-2 border-rose-300 text-slate-800 shadow-sm";
+                } else {
+                    borderClass = "border border-dashed border-rose-200 bg-rose-50/20 opacity-60";
+                }
+
+                card.className += borderClass;
+
+                if (isOwned) {
+                    const extraBadge = count > 1 ? `<span class="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border border-white shadow-sm">x${count}</span>` : '';
+                    
+                    let rarityLabel = `<span class="text-[8px] uppercase tracking-wide px-1.5 py-0.5 rounded-full font-extrabold ${
+                        sticker.rarity === 'legend' ? 'bg-amber-100 text-amber-700' : (sticker.rarity === 'rara' ? 'bg-slate-100 text-slate-700' : 'bg-rose-100 text-rose-600')
+                    }">Nº ${sticker.number}</span>`;
+
+                    card.innerHTML = `
+                        ${extraBadge}
+                        <div class="flex justify-between items-center mb-1.5">
+                            ${rarityLabel}
+                            <span class="text-[8px] font-bold opacity-60 uppercase">${sticker.rarity}</span>
+                        </div>
+                        <div class="flex-grow rounded-xl overflow-hidden bg-white mb-2 relative">
+                            <img src="${sticker.img}" alt="${sticker.title}" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-[11px] font-black leading-tight truncate text-center ${sticker.rarity === 'legend' ? 'text-white drop-shadow-sm' : 'text-slate-800'}">${sticker.title}</h4>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[8px] bg-rose-100/60 text-rose-500 font-extrabold px-1.5 py-0.5 rounded-full">Nº ${sticker.number}</span>
+                            <span class="text-[8px] text-rose-400 font-bold uppercase">${sticker.rarity}</span>
+                        </div>
+                        <div class="flex-grow flex flex-col items-center justify-center text-rose-300">
+                            <i class="fa-solid fa-image text-2xl mb-1 opacity-40"></i>
+                            <span class="text-[9px] font-bold">Bloqueado</span>
+                        </div>
+                        <div class="h-4 bg-rose-100/30 rounded-md w-3/4 mx-auto mt-2"></div>
+                    `;
+                }
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // --- 3. STICKER DETAILS & ACTIONS ---
+        let currentModalSticker = null;
+
+        window.openStickerDetail = function(sticker) {
+            currentModalSticker = sticker;
+            const inventory = window.state.inventories[window.state.activeUserId] || {};
+            const count = inventory[sticker.id] || 0;
+            const isOwned = count > 0;
+
+            const mContainer = document.getElementById('modal-sticker-container');
+            const mActions = document.getElementById('modal-sticker-actions');
+            
+            let innerBorder = "border border-rose-100 bg-white shadow-sm";
+            if (isOwned) {
+                if (sticker.rarity === 'legend') innerBorder = "bg-legendary-glow border-2 border-amber-300 text-white";
+                else if (sticker.rarity === 'rara') innerBorder = "bg-rare-glow border-2 border-slate-300 text-slate-800";
+                else innerBorder = "border-2 border-rose-300 text-slate-800";
+            } else {
+                innerBorder = "border border-dashed border-rose-200 bg-rose-50/20 opacity-60";
+            }
+
+            mContainer.className = `w-44 aspect-[3/4] p-3 rounded-2xl flex flex-col items-center justify-between text-center ${innerBorder}`;
+            
+            if (isOwned) {
+                mContainer.innerHTML = `
+                    <div class="w-full flex justify-between items-center mb-1">
+                        <span class="text-[8px] bg-white/80 text-rose-600 font-black px-1.5 py-0.5 rounded">Nº ${sticker.number}</span>
+                        <span class="text-[8px] font-bold uppercase tracking-wider">${sticker.rarity}</span>
+                    </div>
+                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-rose-50 border border-rose-100 mb-2">
+                        <img src="${sticker.img}" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-xs font-black truncate w-full ${sticker.rarity === 'legend' ? 'text-white' : 'text-slate-800'}">${sticker.title}</h4>
+                    <p class="text-[9px] opacity-80 mt-1 max-h-12 overflow-y-auto no-scrollbar">${sticker.desc}</p>
+                `;
+
+                mActions.innerHTML = '';
+                if (count > 1) {
+                    mActions.innerHTML = `
+                        <p class="text-center text-[10px] text-rose-500 font-bold mb-2">Você possui ${count} cópias (1 colada + ${count-1} repetidas)</p>
+                        <button onclick="shortcutProposeTrade('${sticker.id}')" class="w-full py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-xs transition-colors shadow">
+                            Anunciar Repetida para Troca <i class="fa-solid fa-right-left ml-1"></i>
+                        </button>
+                    `;
+                } else {
+                    mActions.innerHTML = `
+                        <p class="text-center text-[10px] text-slate-500 font-semibold mb-2">Você já colou esta figurinha no seu álbum!</p>
+                        <button disabled class="w-full py-2 bg-slate-100 text-slate-400 font-bold rounded-xl text-xs cursor-not-allowed">
+                            Nenhuma Repetida para Troca
+                        </button>
+                    `;
+                }
+            } else {
+                mContainer.innerHTML = `
+                    <div class="w-full flex justify-between mb-2">
+                        <span class="text-[8px] bg-rose-100 text-rose-500 font-extrabold px-1.5 py-0.5 rounded">Nº ${sticker.number}</span>
+                    </div>
+                    <div class="flex-grow flex items-center justify-center text-rose-200">
+                        <i class="fa-solid fa-lock text-3xl"></i>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-400">???</h4>
+                `;
+                
+                mActions.innerHTML = `
+                    <p class="text-center text-[10px] text-rose-400 mb-2">Você ainda não tem esta figurinha. Procure trocas ou abra mais pacotes!</p>
+                    <button onclick="changeTab('trades')" class="w-full py-2.5 bg-gradient-to-r from-teal-400 to-emerald-500 text-white font-bold rounded-xl text-xs transition-all shadow">
+                        Procurar Amiga com Duplicatas <i class="fa-solid fa-magnifying-glass ml-1"></i>
+                    </button>
+                `;
+            }
+
+            document.getElementById('sticker-detail-modal').classList.remove('hidden');
+        };
+
+        window.closeStickerDetailModal = function() {
+            document.getElementById('sticker-detail-modal').classList.add('hidden');
+        };
+
+        // --- 4. TRADING SYSTEMS CONTROLLER ---
+        function renderTradesList() {
+            const list = document.getElementById('trades-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            const activePending = window.state.trades.filter(t => t.status === 'pending');
+
+            if (activePending.length === 0) {
+                list.innerHTML = `<div class="py-12 text-center text-slate-400">Nenhuma proposta ativa no mercado de trocas. Toque em "Propor Troca" para começar!</div>`;
+                return;
+            }
+
+            activePending.forEach(trade => {
+                const author = window.state.users[trade.userId];
+                const giveSticker = window.state.stickers.find(s => s.id === trade.giveId);
+                const receiveSticker = window.state.stickers.find(s => s.id === trade.receiveId);
+                
+                if (!author || !giveSticker || !receiveSticker) return;
+
+                const isMe = trade.userId === window.state.activeUserId;
+
+                const card = document.createElement('div');
+                card.className = "flex flex-col sm:flex-row items-center justify-between p-4 bg-rose-50/20 border border-rose-100 rounded-2xl gap-4";
+                
+                const giveRarityClass = giveSticker.rarity === 'legend' ? 'bg-amber-100 text-amber-700 border border-amber-300 font-bold' : 'bg-rose-50 text-rose-600 border border-rose-100';
+                const receiveRarityClass = receiveSticker.rarity === 'legend' ? 'bg-amber-100 text-amber-700 border border-amber-300 font-bold' : 'bg-rose-50 text-rose-600 border border-rose-100';
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3 w-full sm:w-auto">
+                        <img src="${author.avatar}" class="w-9 h-9 rounded-full object-cover">
+                        <div>
+                            <span class="font-extrabold text-xs text-slate-700 block">${author.name}</span>
+                            <span class="text-[9px] text-rose-400 font-medium">Oferece para o grupo</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4 bg-white/50 px-4 py-2 rounded-xl border border-rose-50">
+                        <div class="text-center">
+                            <span class="text-[9px] text-slate-400 block font-bold">Oferece</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${giveRarityClass}">Nº ${giveSticker.number} - ${giveSticker.title}</span>
+                        </div>
+                        <i class="fa-solid fa-right-left text-rose-300"></i>
+                        <div class="text-center">
+                            <span class="text-[9px] text-slate-400 block font-bold">Quer</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${receiveRarityClass}">Nº ${receiveSticker.number} - ${receiveSticker.title}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        ${isMe ? `
+                            <button onclick="cancelTrade('${trade.id}')" class="px-3.5 py-1.5 bg-slate-100 hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold rounded-xl text-[10px] transition-colors">
+                                Cancelar Troca
+                            </button>
+                        ` : `
+                            <button onclick="acceptTrade('${trade.id}')" class="px-4 py-2 bg-gradient-to-r from-rose-400 to-pink-500 text-white font-black rounded-xl text-[10px] hover:brightness-105 active:scale-95 transition-all">
+                                Aceitar Troca
+                            </button>
+                        `}
+                    </div>
+                `;
+
+                list.appendChild(card);
+            });
+        }
+
+        window.shortcutProposeTrade = function(stickerId) {
+            closeStickerDetailModal();
+            openTradeOfferModal(stickerId);
+        };
+
+        window.openTradeOfferModal = function(selectedGiveStickerId = null) {
+            const giveSelect = document.getElementById('trade-give-select');
+            const receiveSelect = document.getElementById('trade-receive-select');
+
+            giveSelect.innerHTML = '';
+            receiveSelect.innerHTML = '';
+
+            const myInventory = window.state.inventories[window.state.activeUserId] || {};
+            let hasDuplicates = false;
+
+            window.state.stickers.forEach(sticker => {
+                const count = myInventory[sticker.id] || 0;
+                if (count > 1) {
+                    hasDuplicates = true;
+                    const opt = document.createElement('option');
+                    opt.value = sticker.id;
+                    opt.textContent = `Nº ${sticker.number} - ${sticker.title} (${sticker.rarity.toUpperCase()})`;
+                    if (selectedGiveStickerId && selectedGiveStickerId === sticker.id) {
+                        opt.selected = true;
+                    }
+                    giveSelect.appendChild(opt);
+                }
+            });
+
+            if (!hasDuplicates) {
+                showToast("Você não possui nenhuma figurinha repetida no momento!", "error");
+                return;
+            }
+
+            window.state.stickers.forEach(sticker => {
+                const count = myInventory[sticker.id] || 0;
+                if (count === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = sticker.id;
+                    opt.textContent = `Nº ${sticker.number} - ${sticker.title} (${sticker.rarity.toUpperCase()})`;
+                    receiveSelect.appendChild(opt);
+                }
+            });
+
+            if (receiveSelect.children.length === 0) {
+                window.state.stickers.forEach(sticker => {
+                    const opt = document.createElement('option');
+                    opt.value = sticker.id;
+                    opt.textContent = `Nº ${sticker.number} - ${sticker.title} (${sticker.rarity.toUpperCase()})`;
+                    receiveSelect.appendChild(opt);
+                });
+            }
+
+            document.getElementById('create-trade-modal').classList.remove('hidden');
+        };
+
+        window.closeTradeOfferModal = function() {
+            document.getElementById('create-trade-modal').classList.add('hidden');
+        };
+
+        window.handlePostTrade = async function(event) {
+            event.preventDefault();
+            const giveId = document.getElementById('trade-give-select').value;
+            const receiveId = document.getElementById('trade-receive-select').value;
+
+            if (!giveId || !receiveId) {
+                showToast("Selecione ambas as figurinhas para completar a oferta!", "error");
+                return;
+            }
+
+            const tradeObj = {
+                userId: window.state.activeUserId,
+                giveId: giveId,
+                receiveId: receiveId,
+                status: "pending",
+                date: new Date().toISOString()
+            };
+
+            if (isDatabaseInitialized) {
+                try {
+                    await addDoc(tradesColRef, tradeObj);
+                    showToast("Proposta de troca salva de fato na nuvem!", "success");
+                } catch (err) {
+                    console.error("Post trade error:", err);
+                }
+            } else {
+                window.state.trades.push({ id: "t_" + Date.now(), ...tradeObj });
+                showToast("Proposta publicada localmente.", "success");
+                refreshUI();
+            }
+
+            closeTradeOfferModal();
+        };
+
+        window.cancelTrade = async function(tradeId) {
+            if (isDatabaseInitialized) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'trades', tradeId));
+                    showToast("Proposta de troca cancelada na nuvem.", "info");
+                } catch (err) {
+                    console.error("Cancel trade error:", err);
+                }
+            } else {
+                window.state.trades = window.state.trades.filter(t => t.id !== tradeId);
+                showToast("Troca cancelada.", "info");
+                refreshUI();
+            }
+        };
+
+        window.acceptTrade = async function(tradeId) {
+            const trade = window.state.trades.find(t => t.id === tradeId);
+            if (!trade) return;
+
+            const myId = window.state.activeUserId;
+            const otherId = trade.userId;
+
+            const myInventory = { ...(window.state.inventories[myId] || {}) };
+            const otherInventory = { ...(window.state.inventories[otherId] || {}) };
+
+            if ((myInventory[trade.receiveId] || 0) < 1) {
+                showToast("Você não possui a figurinha que ela deseja para esta troca!", "error");
+                return;
+            }
+
+            // Swap operations
+            otherInventory[trade.giveId] = (otherInventory[trade.giveId] || 0) - 1;
+            otherInventory[trade.receiveId] = (otherInventory[trade.receiveId] || 0) + 1;
+
+            myInventory[trade.receiveId] = (myInventory[trade.receiveId] || 0) - 1;
+            myInventory[trade.giveId] = (myInventory[trade.giveId] || 0) + 1;
+
+            const author = window.state.users[otherId];
+            const giveSt = window.state.stickers.find(s => s.id === trade.giveId);
+            const receiveSt = window.state.stickers.find(s => s.id === trade.receiveId);
+
+            if (!giveSt || !receiveSt) {
+                showToast("Erro: Figurinha não encontrada no catálogo atual.", "error");
+                return;
+            }
+
+            const alertMsg = {
+                userId: "u_admin",
+                text: `🚨 <b>TROCA REALIZADA!</b> ${window.state.users[myId].name} trocou sua Nº ${receiveSt.number} pela Nº ${giveSt.number} de ${author.name}!`,
+                timestamp: new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}),
+                timeRaw: Date.now()
+            };
+
+            if (isDatabaseInitialized) {
+                try {
+                    // Update user documents in Firestore (True persistence)
+                    const myDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', myId);
+                    const otherDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', otherId);
+                    
+                    await updateDoc(myDocRef, { inventory: myInventory });
+                    await updateDoc(otherDocRef, { inventory: otherInventory });
+
+                    // Delete the trade document from Firestore
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'trades', tradeId));
+
+                    // Add alert on chat/mural
+                    await addDoc(muralColRef, alertMsg);
+
+                    showToast("Troca efetuada com sucesso e salva na nuvem! ✨", "success");
+                } catch (err) {
+                    console.error("Trade acceptance error:", err);
+                }
+            } else {
+                window.state.inventories[myId] = myInventory;
+                window.state.inventories[otherId] = otherInventory;
+                window.state.trades = window.state.trades.filter(t => t.id !== tradeId);
+                window.state.mural.push(alertMsg);
+
+                showToast("Troca efetuada com sucesso localmente! ✨", "success");
+                refreshUI();
+            }
+        };
+
+        // --- 5. PACK GENERATOR AND OPENER (Hourly: 2 stickers every 1 Hour) ---
+        let tempPendingPackContent = null;
+
+        function updateDailyCooldownDisplay() {
+            const email = window.state.activeUserId;
+            const user = window.state.users[email];
+            const textEl = document.getElementById('daily-cooldown-text');
+            const claimBtn = document.getElementById('btn-claim-pack');
+            
+            if (!user) return;
+
+            const now = Date.now();
+            const lastClaim = user.lastClaimedPack || 0;
+            const cooldownPeriod = 1 * 60 * 60 * 1000; // Strictly 1 Hour (60 mins)
+            const elapsed = now - lastClaim;
+
+            // Exceptions: admin bypassed for easier test or elapsed > 1 hour
+            if (elapsed >= cooldownPeriod || email === "laravieiravieira221@gmail.com") {
+                textEl.classList.add('hidden');
+                claimBtn.disabled = false;
+                claimBtn.textContent = "Resgatar Pacote Horário";
+                claimBtn.className = "w-full py-2 bg-white text-rose-600 hover:text-rose-700 font-bold text-xs rounded-xl shadow-md shadow-rose-200/50 active:scale-[0.98] transition-all";
+            } else {
+                textEl.classList.remove('hidden');
+                claimBtn.disabled = true;
+                claimBtn.className = "w-full py-2 bg-slate-200 text-slate-400 font-bold text-xs rounded-xl cursor-not-allowed";
+                
+                const remaining = cooldownPeriod - elapsed;
+                const minutes = Math.floor(remaining / (60 * 1000));
+                const seconds = Math.floor((remaining % (60 * 1000)) / 1000);
+                
+                textEl.innerHTML = `<i class="fa-solid fa-hourglass-half mr-1"></i> Bloqueado: ${minutes}m ${seconds}s restantes.`;
+            }
+        }
+
+        window.claimDailyPack = async function() {
+            const email = window.state.activeUserId;
+            const user = window.state.users[email];
+            if (!user) return;
+
+            const now = Date.now();
+            const lastClaim = user.lastClaimedPack || 0;
+            const cooldownPeriod = 1 * 60 * 60 * 1000; // 1 Hour
+            const elapsed = now - lastClaim;
+
+            // Check lock (bypass allowed for ADM to let her test and debug)
+            if (elapsed < cooldownPeriod && email !== "laravieiravieira221@gmail.com") {
+                showToast("Seu pacote horário ainda está bloqueado!", "error");
+                return;
+            }
+
+            const packList = [];
+            
+            // Draw 2 stickers
+            for (let i = 0; i < 2; i++) {
+                const roll = Math.random() * TOTAL_WEIGHT; // 0 to 108
+                let desiredRarity = "comum";
+
+                if (roll < CHANCE_LEGEND) {
+                    desiredRarity = "legend"; // ~2.7%
+                } else if (roll < (CHANCE_LEGEND + CHANCE_RARE)) {
+                    desiredRarity = "rara";   // ~7.4%
+                } else {
+                    desiredRarity = "comum";  // ~89.8%
+                }
+
+                let matching = window.state.stickers.filter(s => s.rarity === desiredRarity);
+                if (matching.length === 0) matching = window.state.stickers; // safety fallback
+
+                const chosen = matching[Math.floor(Math.random() * matching.length)];
+                if (chosen) {
+                    packList.push(chosen);
+                }
+            }
+
+            if (packList.length === 0) {
+                showToast("Não existem figurinhas suficientes no catálogo para gerar o pacote!", "error");
+                return;
+            }
+
+            tempPendingPackContent = packList;
+            
+            // Mark the last claimed pack time on server immediately (True persistence)
+            if (isDatabaseInitialized) {
+                try {
+                    const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', email);
+                    await updateDoc(userDocRef, { lastClaimedPack: now });
+                } catch (e) {
+                    console.error("Failed to persist claiming timestamp:", e);
+                }
+            } else {
+                window.state.users[email].lastClaimedPack = now;
+            }
+
+            document.getElementById('packet-graphic').className = "w-48 h-72 bg-gradient-to-tr from-rose-400 via-pink-500 to-orange-400 rounded-3xl p-1 shadow-2xl shadow-pink-500/30 flex flex-col border border-white/40";
+            document.getElementById('packet-graphic').style.display = 'flex';
+            document.getElementById('packet-container').classList.remove('animate-tear');
+            document.getElementById('revealed-cards-area').classList.add('hidden');
+            
+            document.getElementById('pack-opening-modal').classList.remove('hidden');
+            updateDailyCooldownDisplay();
+        };
+
+        window.resetMyCooldown = async function() {
+            const email = window.state.activeUserId;
+            if (email !== "laravieiravieira221@gmail.com") return;
+
+            if (isDatabaseInitialized) {
+                try {
+                    const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', email);
+                    await updateDoc(userDocRef, { lastClaimedPack: 0 });
+                    showToast("Seu cooldown de resgate diário foi reiniciado com sucesso!", "success");
+                } catch (e) {
+                    console.error(e);
+                }
+            } else {
+                window.state.users[email].lastClaimedPack = 0;
+                showToast("Cooldown reiniciado localmente.", "success");
+                refreshUI();
+            }
+            updateDailyCooldownDisplay();
+        };
+
+        window.tearPackOpen = function() {
+            const pack = document.getElementById('packet-container');
+            pack.classList.add('animate-tear');
+
+            setTimeout(() => {
+                document.getElementById('packet-graphic').style.display = 'none';
+                renderRevealedCards();
+                document.getElementById('revealed-cards-area').classList.remove('hidden');
+            }, 750);
+        };
+
+        async function renderRevealedCards() {
+            const row = document.getElementById('opened-cards-row');
+            if (!row) return;
+            row.innerHTML = '';
+
+            const email = window.state.activeUserId;
+            const inventory = { ...(window.state.inventories[email] || {}) };
+
+            tempPendingPackContent.forEach(sticker => {
+                inventory[sticker.id] = (inventory[sticker.id] || 0) + 1;
+
+                const card = document.createElement('div');
+                card.className = "w-28 aspect-[3/4] rounded-xl flex flex-col p-2 text-center shadow-md border flex-shrink-0 animate-bounce";
+                
+                let glowBorder = "border border-rose-100 bg-white";
+                if (sticker.rarity === 'legend') glowBorder = "bg-legendary-glow border-2 border-amber-300 text-white";
+                else if (sticker.rarity === 'rara') glowBorder = "bg-rare-glow border border-slate-300 text-slate-800";
+                else glowBorder = "bg-white border-2 border-rose-300 text-slate-800";
+
+                card.className += ` ${glowBorder}`;
+
+                card.innerHTML = `
+                    <div class="flex justify-between text-[8px] opacity-75 mb-1 font-bold">
+                        <span>Nº ${sticker.number}</span>
+                        <span class="uppercase">${sticker.rarity}</span>
+                    </div>
+                    <div class="flex-grow rounded-lg overflow-hidden bg-rose-50 mb-1">
+                        <img src="${sticker.img}" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-[9px] font-black leading-tight block truncate">${sticker.title}</span>
+                `;
+
+                row.appendChild(card);
+            });
+
+            if (isDatabaseInitialized) {
+                try {
+                    const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', email);
+                    await updateDoc(userDocRef, { inventory: inventory });
+                } catch (err) {
+                    console.error("Pack delivery sync error:", err);
+                }
+            } else {
+                window.state.inventories[email] = inventory;
+                refreshUI();
+            }
+        }
+
+        function renderRevealedCardsNoUpdate() {
+            const row = document.getElementById('opened-cards-row');
+            if (!row) return;
+            row.innerHTML = '';
+
+            tempPendingPackContent.forEach(sticker => {
+                const card = document.createElement('div');
+                card.className = "w-28 aspect-[3/4] rounded-xl flex flex-col p-2 text-center shadow-md border flex-shrink-0 animate-bounce";
+                
+                let glowBorder = "border border-rose-100 bg-white";
+                if (sticker.rarity === 'legend') glowBorder = "bg-legendary-glow border-2 border-amber-300 text-white";
+                else if (sticker.rarity === 'rara') glowBorder = "bg-rare-glow border border-slate-300 text-slate-800";
+                else glowBorder = "bg-white border-2 border-rose-300 text-slate-800";
+
+                card.className += ` ${glowBorder}`;
+
+                card.innerHTML = `
+                    <div class="flex justify-between text-[8px] opacity-75 mb-1 font-bold">
+                        <span>Nº ${sticker.number}</span>
+                        <span class="uppercase">${sticker.rarity}</span>
+                    </div>
+                    <div class="flex-grow rounded-lg overflow-hidden bg-rose-50 mb-1">
+                        <img src="${sticker.img}" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-[9px] font-black leading-tight block truncate">${sticker.title}</span>
+                `;
+
+                row.appendChild(card);
+            });
+        }
+
+        window.closePackOpeningModal = function() {
+            document.getElementById('pack-opening-modal').classList.add('hidden');
+            refreshUI();
+        };
+
+        // --- 6. ADMIN PANEL CONTROLS ---
+        function fillRecipientSelect() {
+            const select = document.getElementById('send-reward-recipient');
+            if (!select) return;
+            select.innerHTML = '';
+
+            Object.values(window.state.users).forEach(user => {
+                const opt = document.createElement('option');
+                opt.value = user.id;
+                opt.textContent = user.name;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderAdminStickersList() {
+            const container = document.getElementById('admin-stickers-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (window.state.stickers.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-6 text-center text-slate-400 text-xs">O catálogo de figurinhas está vazio. Crie uma acima!</div>`;
+                return;
+            }
+
+            window.state.stickers.forEach(sticker => {
+                const card = document.createElement('div');
+                card.className = "flex items-center justify-between p-3 bg-rose-50/20 border border-rose-100/50 rounded-2xl space-x-3";
+                
+                let rarityColor = "bg-rose-100 text-rose-600";
+                if (sticker.rarity === 'legend') rarityColor = "bg-amber-100 text-amber-700 font-bold";
+                else if (sticker.rarity === 'rara') rarityColor = "bg-slate-100 text-slate-700";
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3 min-w-0 flex-grow">
+                        <img src="${sticker.img}" class="w-10 h-10 rounded-xl object-cover border border-rose-100/40 flex-shrink-0">
+                        <div class="min-w-0 flex-grow">
+                            <span class="block text-xs font-black text-slate-700 truncate">${sticker.title}</span>
+                            <div class="flex items-center space-x-1 mt-0.5">
+                                <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded ${rarityColor}">Nº ${sticker.number}</span>
+                                <span class="text-[9px] text-slate-400 uppercase font-bold">${sticker.rarity}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="deleteSticker('${sticker.id}')" class="text-rose-400 hover:text-rose-600 hover:bg-rose-50 p-2.5 rounded-xl transition-colors flex-shrink-0" title="Apagar figurinha permanentemente">
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        let stickerToDeleteId = null;
+
+        window.deleteSticker = function(stickerId) {
+            const sticker = window.state.stickers.find(s => s.id === stickerId);
+            if (!sticker) return;
+
+            stickerToDeleteId = stickerId;
+            document.getElementById('delete-modal-text').innerHTML = `Você tem certeza que deseja excluir a figurinha <strong>Nº ${sticker.number} ("${sticker.title}")</strong>?<br><br>Ela sumirá do álbum de todas as amigas de fato e cancelará trocas em andamento. Esta ação é definitiva e sincronizada no servidor de nuvem!`;
+            
+            const confirmBtn = document.getElementById('confirm-delete-btn');
+            confirmBtn.onclick = executeDeleteSticker;
+
+            document.getElementById('delete-confirm-modal').classList.remove('hidden');
+        };
+
+        window.closeDeleteConfirmModal = function() {
+            document.getElementById('delete-confirm-modal').classList.add('hidden');
+            stickerToDeleteId = null;
+        };
+
+        async function executeDeleteSticker() {
+            if (stickerToDeleteId === null) return;
+            const stickerId = stickerToDeleteId;
+            const sticker = window.state.stickers.find(s => s.id === stickerId);
+
+            if (sticker) {
+                const deletedTitle = sticker.title;
+                const deletedNumber = sticker.number;
+
+                // 1. Alert in chat/mural
+                const alertMsg = {
+                    userId: "u_admin",
+                    text: `🗑️ <b>FIGURINHA DELETADA:</b> A administradora removeu a figurinha <b>Nº ${deletedNumber} - "${deletedTitle}"</b> para sempre de todos os álbuns!`,
+                    timestamp: new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}),
+                    timeRaw: Date.now()
+                };
+
+                if (isDatabaseInitialized) {
+                    try {
+                        // Delete sticker document from Firestore (True deletion)
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'stickers', stickerId));
+
+                        // Fetch and clean all user inventories permanently in database
+                        const usersSnapshot = await getDocs(usersColRef);
+                        usersSnapshot.forEach(async (userDoc) => {
+                            const userData = userDoc.data();
+                            const inv = { ...(userData.inventory || {}) };
+                            if (inv[stickerId] !== undefined) {
+                                delete inv[stickerId];
+                                const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', userDoc.id);
+                                await updateDoc(userDocRef, { inventory: inv });
+                            }
+                        });
+
+                        // Clean associated trades permanently
+                        const activeTradesToDelete = window.state.trades.filter(t => t.giveId === stickerId || t.receiveId === stickerId);
+                        for (const tr of activeTradesToDelete) {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'trades', tr.id));
+                        }
+
+                        // Post alert
+                        await addDoc(muralColRef, alertMsg);
+
+                        showToast(`Figurinha "${deletedTitle}" deletada com sucesso de todos os álbuns na nuvem!`, "success");
+                    } catch (err) {
+                        console.error("Execute delete error:", err);
+                    }
+                } else {
+                    // Local fallback cleaning
+                    window.state.stickers = window.state.stickers.filter(s => s.id !== stickerId);
+                    Object.keys(window.state.inventories).forEach(userId => {
+                        if (window.state.inventories[userId][stickerId] !== undefined) {
+                            delete window.state.inventories[userId][stickerId];
+                        }
+                    });
+                    window.state.trades = window.state.trades.filter(t => t.giveId !== stickerId && t.receiveId !== stickerId);
+                    window.state.mural.push(alertMsg);
+
+                    showToast("Excluída localmente.", "success");
+                    refreshUI();
+                }
+            }
+
+            closeDeleteConfirmModal();
+        }
+
+        window.sendPresent = async function(type) {
+            const recipientId = document.getElementById('send-reward-recipient').value;
+            const recipient = window.state.users[recipientId];
+            
+            if (!recipient) return;
+
+            const inventory = { ...(window.state.inventories[recipientId] || {}) };
+            let alertText = "";
+
+            if (type === 'pack') {
+                for (let i = 0; i < 2; i++) {
+                    const st = window.state.stickers[Math.floor(Math.random() * window.state.stickers.length)];
+                    if (st) {
+                        inventory[st.id] = (inventory[st.id] || 0) + 1;
+                    }
+                }
+                alertText = `🎁 A Administradora enviou um <b>Pacote Especial de Figurinhas</b> de presente para <b>${recipient.name}</b>!`;
+            } else if (type === 'legendary') {
+                const legends = window.state.stickers.filter(s => s.rarity === 'legend');
+                if (legends.length === 0) {
+                    showToast("Sem figurinhas lendárias no catálogo para dar de presente!", "error");
+                    return;
+                }
+                const chosen = legends[Math.floor(Math.random() * legends.length)];
+                inventory[chosen.id] = (inventory[chosen.id] || 0) + 1;
+                alertText = `✨ A Administradora enviou diretamente a lendária <b>Nº ${chosen.number} - ${chosen.title}</b> de presente para <b>${recipient.name}</b>!`;
+            }
+
+            const alertMsg = {
+                userId: "u_admin",
+                text: alertText,
+                timestamp: new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}),
+                timeRaw: Date.now()
+            };
+
+            if (isDatabaseInitialized) {
+                try {
+                    const recipientDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', recipientId);
+                    await updateDoc(recipientDocRef, { inventory: inventory });
+                    await addDoc(muralColRef, alertMsg);
+                    showToast("Presente entregue e registrado em nuvem!", "success");
+                } catch (err) {
+                    console.error("Gift delivery error:", err);
+                }
+            } else {
+                window.state.inventories[recipientId] = inventory;
+                window.state.mural.push(alertMsg);
+                showToast("Presente simulado com sucesso!", "success");
+                refreshUI();
+            }
+        };
+
+        window.generateStickerWithAI = async function() {
+            const title = document.getElementById('sticker-title').value.trim();
+            const desc = document.getElementById('sticker-desc').value.trim();
+            const statusLabel = document.getElementById('ai-generation-status');
+            
+            if (!title) {
+                showToast("Por favor, preencha o Título da Figurinha primeiro!", "info");
+                return;
+            }
+
+            statusLabel.classList.remove('hidden');
+
+            try {
+                const promptText = `A vibrant, cute stickers with pink feminine design, aesthetic style illustration depicting ${title}. Handdrawn, premium lineart, pastel background, cute stickers border. ${desc}`;
+                const payload = { 
+                    instances: { prompt: promptText }, 
+                    parameters: { "sampleCount": 1 } 
+                };
+                
+                const apiKey = ""; // Canvas proxy injection key
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                
+                if (result.predictions && result.predictions.length > 0 && result.predictions[0].bytesBase64Encoded) {
+                    const imageUrl = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    document.getElementById('sticker-img-url').value = imageUrl;
+                    showToast("Arte mística criada com sucesso pela IA!", "success");
+                } else {
+                    throw new Error("Formato inválido recebido.");
+                }
+            } catch (error) {
+                console.warn("AI Generation issue, falling back to clean placeholder", error);
+                const placeholderUrl = `https://placehold.co/300x400/fecdd3/e11d48?text=${encodeURIComponent(title)}`;
+                document.getElementById('sticker-img-url').value = placeholderUrl;
+                showToast("Imagem gerada a partir do título!", "info");
+            } finally {
+                statusLabel.classList.add('hidden');
+            }
+        };
+
+        window.handleCreateSticker = async function(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('sticker-title').value.trim();
+            const number = parseInt(document.getElementById('sticker-number').value);
+            const rarity = document.getElementById('sticker-rarity').value;
+            const desc = document.getElementById('sticker-desc').value.trim() || "Sem descrição.";
+            let img = document.getElementById('sticker-img-url').value.trim();
+
+            if (!img) {
+                img = `https://placehold.co/300x400/fda4af/ffffff?text=${encodeURIComponent(title[0])}`;
+            }
+
+            const duplicatedNum = window.state.stickers.find(s => s.number === number);
+            if (duplicatedNum) {
+                showToast(`O número ${number} já está ocupado pela figurinha "${duplicatedNum.title}"! Escolha outro número.`, "error");
+                return;
+            }
+
+            const stickerPayload = {
+                number: number,
+                title: title,
+                rarity: rarity,
+                img: img,
+                desc: desc
+            };
+
+            const alertMsg = {
+                userId: "u_admin",
+                text: `🆕 <b>NOVA FIGURINHA ADICIONADA!</b> Nº ${number} - "${title}" (${rarity.toUpperCase()}) já está disponível nos pacotinhos do Girls Day!`,
+                timestamp: new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'}),
+                timeRaw: Date.now()
+            };
+
+            if (isDatabaseInitialized) {
+                try {
+                    // Create sticker on Firestore catalog permanently for everyone
+                    const docAdded = await addDoc(stickersColRef, stickerPayload);
+                    
+                    // Award active administrator with 1 free copy of their creation
+                    const email = window.state.activeUserId;
+                    const inventory = { ...(window.state.inventories[email] || {}) };
+                    inventory[docAdded.id] = 1;
+
+                    const adminDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', email);
+                    await updateDoc(adminDocRef, { inventory: inventory });
+
+                    // Post system mural alert
+                    await addDoc(muralColRef, alertMsg);
+
+                    showToast("Nova figurinha colada no catálogo de nuvem com sucesso de fato!", "success");
+                } catch (err) {
+                    console.error("Sticker creation error:", err);
+                }
+            } else {
+                // Local simulation code
+                const simId = "sim_" + Date.now();
+                window.state.stickers.push({ id: simId, ...stickerPayload });
+                window.state.inventories[window.state.activeUserId][simId] = 1;
+                window.state.mural.push(alertMsg);
+
+                showToast("Figurinha adicionada no simulador local.", "success");
+                refreshUI();
+            }
+
+            document.getElementById('create-sticker-form').reset();
+        };
+
+        // --- GLOBAL TOAST SYSTEM (CUSTOM ALERTS REPLACER) ---
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            
+            let colorClasses = "bg-white text-slate-800 border-rose-100";
+            let icon = '<i class="fa-solid fa-circle-info text-rose-400"></i>';
+            
+            if (type === "success") {
+                colorClasses = "bg-rose-500 text-white border-rose-600 shadow-rose-200";
+                icon = '<i class="fa-solid fa-circle-check text-white"></i>';
+            } else if (type === "error") {
+                colorClasses = "bg-rose-100 text-rose-800 border-rose-200 shadow-rose-100";
+                icon = '<i class="fa-solid fa-circle-exclamation text-rose-600"></i>';
+            } else if (type === "info") {
+                colorClasses = "bg-teal-500 text-white border-teal-600 shadow-teal-200";
+                icon = '<i class="fa-solid fa-star text-white"></i>';
+            }
+
+            toast.className = `flex items-center space-x-3 p-4 rounded-2xl border shadow-lg ${colorClasses} pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0 text-xs font-bold`;
+            toast.innerHTML = `
+                <div class="text-base">${icon}</div>
+                <div>${message}</div>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        // --- FALLBACK EMULATOR FOR ROBUSTNESS ---
+        function setupFallbackSimulation() {
+            window.state.users = {
+                "laravieiravieira221@gmail.com": { id: "laravieiravieira221@gmail.com", name: "Lara Vieira (ADM)", avatar: "https://placehold.co/100/fda4af/ffffff?text=L", isAdmin: true, lastClaimedPack: 0 }
+            };
+            window.state.stickers = [];
+            window.state.inventories = {
+                "laravieiravieira221@gmail.com": {}
+            };
+            window.state.mural = [
+                { id: "m_1", userId: "laravieiravieira221@gmail.com", text: "Bem-vindas ao mural do Girls Day! Fofocas e anúncios de figurinhas aqui! 💕", timestamp: "12:00", timeRaw: Date.now() }
+            ];
+            document.getElementById('btn-login-submit').disabled = false;
+        }
+
+        // --- START ON LOAD ---
+        window.onload = async function() {
+            // Strictly enforce hidden state on main-view until validated
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('main-view').classList.add('hidden');
+
+            // Initiate firebase auth
+            await initializeAuthAndDatabase();
+        };
+    </script>
+</body>
+</html>
